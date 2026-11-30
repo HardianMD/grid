@@ -167,8 +167,10 @@
     // Check needs a known answer; Competition never checks or hints, and a submitted grid is final.
     $("checkWordBtn").hidden = !known(w);
     $("chk").hidden = CHAMP || !!SUB || solved || !words.some(known); pop("chkPop", false); pop("hintPop", false);
-    // With a square filled, Hard and Competition can give up with the rest blank; Easy and Medium submit a full grid whose answers aren't out.
-    $("submitBtn").hidden = solved || !done || !HARD && (!!SOL || done < total);
+    // With a square filled, Hard and Competition can give up with the rest blank; Easy and Medium submit a full grid whose
+    // answers aren't all out (every known square right), and finish by themselves only once every answer is known.
+    var all = allKnown();
+    $("submitBtn").hidden = solved || !done || !HARD && (all || done < total || !allRight());
     $("noAns").hidden = !!SUB || words.some(known) || !$("submitBtn").hidden;  // in the Hint slot until the answers arrive, or Submit shows
     BLANKS = total - done;
     // A prize puzzle (P.entry from the updater: the closing date and an email address `to` or postal address lines `post`)
@@ -179,7 +181,7 @@
     $("hintWrap").hidden = (HARD && !solved) || (!SOL && !DEFS && !PARSES);
     $("hintBtn").textContent = { parse: "Parse clue", add: "Add answer", hint: "Hint", reveal: "Reveal" }[nextAction(w)];
     if (!solved && done && USED === 3) USED = RANK[MODE];
-    if (SOL && !HARD && !solved && !P.qf && done === total && allRight()) {
+    if (all && !HARD && !solved && !P.qf && done === total && allRight()) {
       stopClock(); solved = true; save();
       toast("Solved in " + fmt(elapsed));
       return render();
@@ -268,6 +270,11 @@
   function tick() { $("timer").textContent = fmt(now()); }
   function startClock() { if (!solved && since === null && !document.hidden && $("home").hidden) since = Date.now(); tick(); }
   function stopClock() { elapsed = now(); since = null; tick(); }
+  // Every square's answer is known (an answer the solver added counts), so a full grid can be marked for good.
+  function allKnown() {
+    for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) if (!cells[r][c].b && !solAt(r, c)) return false;
+    return true;
+  }
   function allRight() {
     for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
       if (cells[r][c].b) continue;

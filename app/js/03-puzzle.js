@@ -158,6 +158,7 @@
     if (USED < 0 && solved) USED = RANK[MODE];  // older finished records: the mode it was played in
     REV = !!saved.rev; REVW = saved.revw || {};
     if (SUB) { var was = SUB.res; grade(); if (SUB.res !== was) save(); }  // answers arrived or were corrected since (a finished grid too)
+    else if (lateDnf(p, saved)) { SUB = { at: saved.at || Date.now(), res: "dnf" }; save(); }  // see lateDnf
     render();
   }
 

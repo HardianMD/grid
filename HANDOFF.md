@@ -6,7 +6,7 @@ private updater repo.
 ## Recent changes
 - 30 Nov: Easy and Medium finish a grid by themselves only once every answer is known (`allKnown`); before that a full
   grid with every known square right offers Submit, marked when the answers arrive. A grid already solved that way
-  (all answers unknown counted as right) becomes a DNF once answers show a wrong square (`lateDnf`, bell notice) (#PR).
+  (all answers unknown counted as right) becomes a DNF once answers show a wrong square (`lateDnf`, bell notice) (#201).
 - 20 Nov: a finished grid is marked again against answers that arrive or change later: a submitted "ok" grid is
   re-graded on open and from the bell's check, and a solved Easy or Medium grid shows squares now known wrong in amber
   (they were green with the solver's own added answer) (#200).

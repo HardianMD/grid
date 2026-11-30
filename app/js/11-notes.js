@@ -19,6 +19,10 @@
       var got = p.blog && Object.keys(s.parses || {}).filter(function (c) { var x = (p.qc || {})[c[0]], q = x && x[c.slice(1)]; return s.parses[c].wait && (!q || q[0]); });
       if (got && got.length) { s = store.get(k); got.forEach(function (c) { delete s.parses[c].wait; if (P && P.id === p.id && myParses[c]) delete myParses[c].wait; }); s.at = Date.now(); store.set(k, s); add.push({ id: p.id, res: "part", n: got.length }); }
       if (P && P.id === p.id && $("home").hidden) return;  // a grid on screen is marked there instead
+      if (lateDnf(p, s)) {
+        m = markOf(p, s); s = store.get(k); s.sub = { at: s.at, res: "dnf" }; s.at = Date.now(); store.set(k, s);
+        return add.push({ id: p.id, res: "dnf", bad: m.bad, gap: m.gap, time: s.time || 0 });
+      }
       // a submitted grid is marked again in case its answers arrived or were corrected since
       if (!s.sub || !p.solution) return;
       if (!(m = markOf(p, s)).any || (m.bad ? "dnf" : "ok") === s.sub.res) return;
@@ -52,6 +56,10 @@
   function closeNotes() { $("noteSheet").hidden = true; }
   $("noteDone").addEventListener("click", closeNotes);
   $("noteSheet").addEventListener("click", function (e) { if (e.target === this) closeNotes(); });
+  // A grid solved without a submit (Easy or Medium) that answers arriving or corrected since show to be wrong: it was
+  // finished before they were known (before Easy and Medium waited for every answer), so it becomes a DNF, marked as a
+  // submitted grid would be.
+  function lateDnf(p, s) { return !!s.solved && !s.sub && !p.made && !p.qf && !p.ed && !!p.solution && markOf(p, s).bad > 0; }
   // A saved grid against the puzzle's known answers: any (some answer is known), bad (squares wrong or blank), gap (blank).
   function markOf(p, s) {
     var flat = solOf(p), w = p.grid[0].length, m = { any: false, bad: 0, gap: 0 };

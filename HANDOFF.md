@@ -1,9 +1,13 @@
 # Handover
 
-Current state of the app and recent changes, newest first. Last updated 30 Nov 2026. Source-specific notes live in the
+Current state of the app and recent changes, newest first. Last updated 12 Dec 2026. Source-specific notes live in the
 private updater repo.
 
 ## Recent changes
+- 12 Dec: iOS 26+ status bar. Home Screen apps now run full screen, ignore `theme-color` and status-bar-style, and
+  iOS 27 blurs the page under the status bar. `.status-shade` (first in the body, from `build.py`; styled in
+  `style.css`, standalone touch only) is a solid fixed strip that iOS takes its colour from instead. Don't remove it.
+  The puzzle header now pads by `env(safe-area-inset-top)` like the list and Quickfire heads.
 - 30 Nov: Easy and Medium finish a grid by themselves only once every answer is known (`allKnown`); before that a full
   grid with every known square right offers Submit, marked when the answers arrive. A grid already solved that way
   (all answers unknown counted as right) becomes a DNF once answers show a wrong square (`lateDnf`, bell notice) (#201).

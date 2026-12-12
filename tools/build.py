@@ -18,7 +18,8 @@ HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="theme-color" content="#1f7a33"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         # The font loads without holding up the page (and the sign-in it starts): text shows in a system font until then.
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" media="print" onload="this.media=\'all\'">'
-        '</head><body>\n')
+        # status-shade: a solid fixed strip under the iOS status bar (see style.css), first in the body on purpose.
+        '</head><body><div class="status-shade" aria-hidden="true"></div>\n')
 
 MIN = "--min" in sys.argv
 
